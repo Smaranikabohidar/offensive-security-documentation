@@ -2,7 +2,7 @@
 
 ## Walkthrough
 
-This machine priotizees the recon phase of penetration testing the harder you enumerate the more information you will be getting to move ahead.
+This machine is from PG Practise priotizes the recon phase of penetration testing the harder you enumerate the more information you will be getting to move ahead.
 
 The Nmap scan reveals the following open ports.
 
@@ -25,15 +25,15 @@ PORT    STATE         SERVICE
 Nmap done: 1 IP address (1 host up) scanned in 106.28 seconds
 ```
 
-I started enumerating the service running on port 80, which serve a simple static page with some binary numbers. I tried to ddecode it online to ascii which revealed the password *ifyoudontpwnmeuran00b*.
+I started enumerating the service running on port 80, which serve a simple static page with some binary numbers. I tried to decode it online to ascii which revealed the password **ifyoudontpwnmeuran00b**.
 
 ![binary-decode](images/binary.png)
 
-Now we have a password but no username so i started to enumerate other ports to in search of a valid username since gobuster did not find any interesting directories.
+Now we have a password but no username so i started to enumerate other ports in search of a valid username since gobuster did not find any interesting directories.
 
 I started enumerating the SMB service using SMB shares which is inaccessible to anonymous user.
 
-I quickly noted down the usernames i got from enum4linux on smb service and with the help of some Bash-fu, removed the unwanted information associated with them.
+I quickly noted down the usernames from enum4linux on smb service and with the help of some Bash-fu, removed the unwanted information associated with them.
 
 
 ```bash
@@ -44,7 +44,7 @@ cat users.txt | grep SidTypeUser | cut -d '\' -f 2 | cut -d ' ' -f 1 > users
 
 I did not get any valid username with that password, so I moved forward with my enumeration of the other services.
 
-![smb](images/smb)
+![smb](images/smb.png)
 
 Namp scripts show interesting processes running on port 161
 
